@@ -29,4 +29,4 @@
 
 ## 数据说明
 
-网页版 v6，微软五笔词库 v6。部分拆分由规则推断，灰色笔画可能是略去的部分或缺少着色标注。发现错误时，欢迎在 [Issues](https://github.com/dengxibo/mingbi86/issues) 提供汉字、当前全码和建议拆分。
+网页版 v6.2，微软五笔词库 v6.2（沿用 v6 文件名）。部分拆分由规则推断，灰色笔画可能是略去的部分或缺少着色标注。发现错误时，欢迎在 [Issues](https://github.com/dengxibo/mingbi86/issues) 提供汉字、当前全码和建议拆分。
