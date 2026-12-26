@@ -9,7 +9,7 @@
 <div class=head><div class=row><h1 id=han>盛</h1><span class=roman id=py>sheng</span></div><small>86 五笔全码</small></div>
 <div class=code><b id=code>DNNL</b><button id=copy>复制全码</button></div>
 <div class=keys id=keys></div><p id=desc aria-live=polite></p></article></div>
-<div id=recent></div></main><footer><span>明笔　·　6,764 字</span><span>离线字典　 /　部分拆分由字形推断，仅供参考</span></footer>
+<div id=recent></div></main><footer><span>明笔　·　6,764 字</span><span>86 五笔　 /　支持离线查询</span></footer>
 <dialog id=info><h2>怎样查字</h2><p>输入“盛”、sheng、dnnl 或 zdnnl。拼音不分声调，部分多音字仅收常用读音。输入多个汉字可依次点选。</p><p>全码按取码顺序排列。点按色块查看对应字根，再点一次恢复全字。灰色区域表示未标色部分，可能是略去的笔画，也可能是字典缺少标注。字根下方显示名称，未标色的字根直接显示字符。</p><p>识别码不对应独立字根。取足四码时，第四键标示末根。超过四根取前三根和末根。</p><button id=close>知道了</button></dialog>
 <script>
 const $=id=>document.getElementById(id),q=$('q'),colors=['#e6c28b','#88c9bc','#a6bce4','#e6a395']
@@ -40,7 +40,7 @@ function render(c){
  const why=explain(c,a,root,v),guess=why.startsWith('推测');if(c==='凹')root.splice(0,3,'左折形','右折形','一');
  $('han').textContent=c;$('py').textContent=[p,alt[c]].filter((t,i,l)=>t&&l.indexOf(t)===i).join(' / ');$('code').textContent=a.toUpperCase()
  $('art').innerHTML=svg(v.map((d,i)=>[d,i?colors[i-1]:'#777a79']))
- const base=notes[c]||(why?root.join('、')+'。'+why+'，补识别码 '+a.at(-1).toUpperCase()+'。':isName?'键名汉字，连按四次所在键。':'参考拆分　'+r+'　·　'+(h?'点按各键查看取码位置。':'自动识别，部分字根可能有误。'))
+ const base=notes[c]||(why?root.join('、')+'。'+why+'，补识别码 '+a.at(-1).toUpperCase()+'。':isName?'键名汉字，连按四次所在键。':'取码顺序　'+root.map((x,i)=>x+'（'+a[i].toUpperCase()+'）').join('＋'))
  const keys=$('keys');keys.replaceChildren()
  function focus(i){
  Array.from($('art').querySelectorAll('path')).forEach((s,n)=>s.style.opacity=i<0||!v[i+1]||n===i+1?1:n===0?.68:.12)
